@@ -1,1 +1,9 @@
 # note-service
+
+Full instructions on how to run are in the NotesApi/README.md file
+
+Design choices that I spent the most time on and fixes I would make if I had more time:
+1. Having a single endpoint fetch all the notes, no way to fetch individual user notes - I would add pagination (probably through OData) to limit the amount of data received and add support for fetching individual notes vs team notes instead of fetching all of them. The description mentioned sharing notes across a team though, so I made that the priority instead of building out an individual note service first and then adding the team functionality to it.
+2. Security - I wasn't sure what the best security measure to go with was. I originally had users being able to request anyone's notes if they knew the ID. That felt wrong, so I went with simple logins to generate a JWT. It doesn't feel like the best solution since this is a small app, but I imagine in practice it would be linked to a bigger application and we could use that JWT instead of this JWT.
+3. Having a team lead with full access to add/remove members from their team - I wanted to lock the team's table down and felt the best way to do that would be to have a team lead assigned upon the creation of a team. This way someone is responsible for everything. The flaw with this approach though is that anyone can create a team, assign whoever they want to their team. A better approach would be to implement a request to join team functionality where users can request to join teams or team owners can request users to join their team, and then require acceptance for that.
+4. The inconsistent table schemas - sometimes I utilize foreign keys and sometimes I do not. I would standardize it to use foreign keys and proper IDs, but the way the tables were built out in a stepwise manner made it so that I did not have time to go back and fix everything.
